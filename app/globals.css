@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+
+  /* Obsidian HUD Palette */
+  --color-obsidian-950: #050505;
+  --color-obsidian-900: #0a0a0a;
+  --color-obsidian-800: #131313;
+  --color-obsidian-700: #1c1b1b;
+  
+  --color-cyan-vibrant: #00f0ff;
+  --color-cyan-glow: #00dbe9;
+  
+  --color-pulse-green: #79ff5b;
+  --color-hazard-orange: #ffb4ab;
+
+  --color-on-background: #e5e2e1;
+  --color-on-surface-variant: #b9cacb;
+  --color-outline-variant: #3b494b;
+  --color-primary: #dbfcff;
+  
+  /* Spacing */
+  --spacing-hud-safe: 48px;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-[#e5e2e1] antialiased selection:bg-[#00f0ff]/30;
+  }
+}
+
+@layer utilities {
+  .hud-glass {
+    @apply bg-black/40 backdrop-blur-xl border border-[#00dbe9]/20;
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+  }
+  
+  .cyber-grid {
+    background-image: linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .scanline {
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 240, 255, 0.02) 50%
+    );
+    background-size: 100% 4px;
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -1000;
+    }
+  }
+}
